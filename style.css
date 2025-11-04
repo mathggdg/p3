@@ -1,0 +1,112 @@
+:root {
+    --bg-color: #f7f7f7;
+    --text-color: #222;
+    --card-bg: #fff;
+    --primary: #007BFF;
+    --secondary: #0056b3;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+}
+
+/* Tela inicial */
+.tela-inicial {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    gap: 30px;
+}
+
+.opcoes-iniciais { display: flex; flex-direction: column; gap: 20px; width: 80%; }
+
+.opcoes-iniciais button {
+    padding: 25px 30px;
+    font-size: 1.8rem;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    background-color: var(--primary);
+    color: white;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.opcoes-iniciais button:hover { 
+    transform: scale(1.05); 
+    background-color: var(--secondary);
+}
+
+.tela { 
+    opacity: 1; 
+    transition: opacity 0.4s, transform 0.4s; 
+    padding: 20px;
+}
+.tela.form-hidden { 
+    opacity: 0; 
+    transform: translateY(20px); 
+    pointer-events: none; 
+}
+
+li { 
+    background-color: var(--card-bg);
+    margin-bottom: 12px;
+    padding: 16px;
+    border-radius: 14px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+li.slide-in { 
+    animation: slideIn 0.4s forwards; 
+}
+@keyframes slideIn { 
+    0% { opacity: 0; transform: translateY(20px); } 
+    100% { opacity: 1; transform: translateY(0); } 
+}
+
+.form-hidden { display: none; }
+.form-centralizado { 
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+    background-color: var(--card-bg); padding: 20px; border-radius: 14px; width: 90%; max-width: 400px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+input, textarea, select, button { margin-bottom: 10px; border-radius: 8px; padding: 8px; border: 1px solid #ccc; width: 100%; font-size: 1rem; }
+button { border: none; background-color: var(--primary); color: white; cursor: pointer; font-weight: bold; transition: 0.2s; }
+button:hover { transform: scale(1.05); }
+
+.btn-float {
+    position: fixed; right: 20px; width: 60px; height: 60px; border-radius: 50%; font-size: 2rem;
+    color: white; background-color: var(--primary); display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3); cursor: pointer; transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-voltar {
+    margin-bottom: 15px;
+    padding: 10px 15px;
+    font-size: 1.1rem;
+    border-radius: 12px;
+    background-color: var(--secondary);
+    color: white;
+    cursor: pointer;
+}
+
+.resumo { display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px; }
+.resumo-card { flex: 1; min-width: 100px; margin: 5px; background-color: var(--card-bg); padding: 12px; border-radius: 12px; text-align: center; font-weight: bold; }
+
+@media(max-width:480px){
+    .resumo { flex-direction: column; }
+    li { flex-direction: column; align-items: flex-start; }
+    .opcoes-iniciais { width: 90%; }
+}
