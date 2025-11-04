@@ -1,23 +1,23 @@
-// Telas
+// Elementos principais
 const telaInicial = document.getElementById('tela-inicial');
 const telaLembretes = document.getElementById('tela-lembretes');
 const telaContas = document.getElementById('tela-contas');
 
+// Abrir telas
 document.getElementById('opcao-lembretes').addEventListener('click', () => {
     telaInicial.style.display = 'none';
     telaLembretes.style.display = 'block';
 });
-
 document.getElementById('opcao-contas').addEventListener('click', () => {
     telaInicial.style.display = 'none';
     telaContas.style.display = 'block';
 });
 
+// Voltar menu
 document.getElementById('voltar-menu-lembretes').addEventListener('click', () => {
     telaLembretes.style.display = 'none';
     telaInicial.style.display = 'flex';
 });
-
 document.getElementById('voltar-menu-contas').addEventListener('click', () => {
     telaContas.style.display = 'none';
     telaInicial.style.display = 'flex';
@@ -29,7 +29,6 @@ const formLembrete = document.getElementById('form-lembrete');
 
 document.getElementById('btn-adicionar-lembrete').addEventListener('click', () => formLembrete.classList.remove('form-hidden'));
 document.getElementById('cancelar-lembrete').addEventListener('click', () => formLembrete.classList.add('form-hidden'));
-
 document.getElementById('salvar-lembrete').addEventListener('click', () => {
     const titulo = document.getElementById('titulo-lembrete').value.trim();
     const desc = document.getElementById('descricao-lembrete').value.trim();
@@ -38,7 +37,7 @@ document.getElementById('salvar-lembrete').addEventListener('click', () => {
     const status = document.getElementById('status-lembrete').value;
     if(titulo && desc && data){
         const li = document.createElement('li');
-        li.textContent = `${titulo} - ${desc} - ${data} ${hora ? hora : ''} - ${status}`;
+        li.textContent = `${titulo} - ${desc} - ${data}${hora ? ' ' + hora : ''} - ${status}`;
         li.classList.add('slide-in');
         listaLembretes.appendChild(li);
         formLembrete.classList.add('form-hidden');
@@ -60,7 +59,6 @@ const totalPendente = document.getElementById('total-pendente');
 
 document.getElementById('btn-adicionar-conta').addEventListener('click', () => formConta.classList.remove('form-hidden'));
 document.getElementById('cancelar-conta').addEventListener('click', () => formConta.classList.add('form-hidden'));
-
 document.getElementById('salvar-conta').addEventListener('click', () => {
     const nome = document.getElementById('nome-conta').value.trim();
     const valor = parseFloat(document.getElementById('valor-conta').value);
@@ -81,13 +79,14 @@ document.getElementById('salvar-conta').addEventListener('click', () => {
     }
 });
 
+// Resumo financeiro
 function atualizarResumo(){
     let total=0, pago=0, pendente=0;
     Array.from(listaContas.children).forEach(li=>{
         const partes = li.textContent.split(' - ');
         const valor = parseFloat(partes[1]);
         total += valor;
-        if(partes[2]==='paga') pago += valor;
+        if(partes[2]==='✅ Paga') pago += valor;
         else pendente += valor;
     });
     totalGasto.textContent = total.toFixed(2);
